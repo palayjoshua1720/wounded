@@ -289,6 +289,7 @@ const emit = defineEmits<{
   (e: 'save'): void
   (e: 'update:formData', data: FormData): void
   (e: 'update:orderSearchQuery', value: string): void
+  (e: 'update:showOrderDropdown', value: boolean): void
   (e: 'searchOrders', query: string): void
   (e: 'selectOrder', order: any): void
   (e: 'clearOrder'): void
@@ -297,6 +298,7 @@ const emit = defineEmits<{
 const localForm = ref<FormData>({ ...props.formData })
 
 watch(() => props.formData, (newVal) => {
+  if (JSON.stringify(newVal) === JSON.stringify(localForm.value)) return
   localForm.value = { ...newVal }
 }, { deep: true })
 
